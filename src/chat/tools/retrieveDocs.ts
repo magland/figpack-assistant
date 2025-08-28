@@ -66,6 +66,13 @@ export const docPages = [
       "https://flatironinstitute.github.io/figpack/_sources/developer_guide/index.md.txt",
     includeFromStart: false,
   },
+  {
+    title: "Spike Sorting Tutorial",
+    url: "https://flatironinstitute.github.io/figpack/spike_sorting_tutorial.html",
+    sourceUrl:
+      "https://flatironinstitute.github.io/figpack/_sources/spike_sorting_tutorial.md.txt",
+    includeFromStart: false,
+  },
 ];
 
 export const execute = async (
