@@ -10,7 +10,7 @@ An experimental AI chat assistant for the Figpack software.
 
 The Figpack Assistant provides AI-powered assistance for working with Figpack.
 
-The assistant has access to the Figpack documentation from https://flatironinstitute.readthedocs.io/figpack
+The assistant has access to the Figpack documentation from https://flatironinstitute.github.io/figpack/.
 
 ## 🛠️ Local Development
 
