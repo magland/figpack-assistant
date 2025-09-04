@@ -23,85 +23,36 @@ type RetrieveDocsParams = {
   urls: string[];
 };
 
-export const docPages = [
-  {
-    title: "Figpack Overview",
-    url: "https://flatironinstitute.github.io/figpack/index.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/index.md.txt",
-    includeFromStart: true,
-  },
-  {
-    title: "Installation",
-    url: "https://flatironinstitute.github.io/figpack/installation.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/installation.md.txt",
-    includeFromStart: true,
-  },
-  {
-    title: "Creating Figures",
-    url: "https://flatironinstitute.github.io/figpack/creating_figures.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/creating_figures.md.txt",
-    includeFromStart: true,
-  },
-  {
-    title: "Basic Views Tutorial",
-    url: "https://flatironinstitute.github.io/figpack/basic_views_tutorial.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/basic_views_tutorial.md.txt",
-    includeFromStart: true,
-  },
-  {
-    title: "Spike Sorting Tutorial",
-    url: "https://flatironinstitute.github.io/figpack/spike_sorting_tutorial.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/spike_sorting_tutorial.md.txt",
-    includeFromStart: false,
-  },
-  {
-    title: "Extensions tutorial",
-    url: "https://flatironinstitute.github.io/figpack/extensions_tutorial.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/extensions_tutorial.md.txt",
-    includeFromStart: false,
-  },
-  {
-    title: "Show Function",
-    url: "https://flatironinstitute.github.io/figpack/show_function.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/show_function.md.txt",
-    includeFromStart: false,
-  },
-  {
-    title: "Figpack vs Figurl comparison",
-    url: "https://flatironinstitute.github.io/figpack/figpack_vs_figurl_comparison.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/figpack_vs_figurl_comparison.md.txt",
-    includeFromStart: false,
-  },
-  {
-    title: "API Reference",
-    url: "https://flatironinstitute.github.io/figpack/api/index.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/api/index.md.txt",
-    includeFromStart: false,
-  },
-  {
-    title: "Contributing",
-    url: "https://flatironinstitute.github.io/figpack/contributing.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/contributing.md.txt",
-    includeFromStart: false,
-  },
-  {
-    title: "Developer Guide",
-    url: "https://flatironinstitute.github.io/figpack/developer_guide/index.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/developer_guide/index.md.txt",
-    includeFromStart: false,
+const DOC_PAGES_URL = "https://flatironinstitute.github.io/figpack/doc-pages.json";
+
+type DocPage = {
+  title: string;
+  url: string;
+  sourceUrl: string;
+  includeFromStart: boolean;
+};
+
+let cachedDocPages: DocPage[] | null = null;
+
+const fetchDocPages = async (): Promise<DocPage[]> => {
+  if (cachedDocPages) {
+    return cachedDocPages;
   }
-];
+
+  try {
+    const response = await fetch(DOC_PAGES_URL);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch doc pages: ${response.statusText}`);
+    }
+    const docPages = await response.json();
+    cachedDocPages = docPages;
+    return docPages;
+  } catch (error) {
+    console.error("Error fetching doc pages:", error);
+    // Fallback to empty array if fetch fails
+    return [];
+  }
+};
 
 export const execute = async (
   params: RetrieveDocsParams,
@@ -114,7 +65,7 @@ export const execute = async (
     // Fetch content for each URL
     const results = await Promise.all(
       urls.map(async (url) => {
-        const sourceUrl = getSourceUrl(url);
+        const sourceUrl = await getSourceUrl(url);
         const response = await fetch(sourceUrl);
         if (!response.ok) {
           return { url, content: `Error: ${response.statusText}` };
@@ -134,13 +85,15 @@ export const execute = async (
   }
 };
 
-const getSourceUrl = (url: string): string => {
+const getSourceUrl = async (url: string): Promise<string> => {
+  const docPages = await fetchDocPages();
   const doc = docPages.find((d) => d.url === url);
   if (!doc) throw new Error(`Unsupported URL: ${url}`);
   return doc.sourceUrl;
 };
 
 export const getDetailedDescription = async () => {
+  const docPages = await fetchDocPages();
   const preloadedContent: { [url: string]: string } = {};
   for (const doc of docPages) {
     if (doc.includeFromStart) {
