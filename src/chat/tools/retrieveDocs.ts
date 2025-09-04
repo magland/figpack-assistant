@@ -39,18 +39,32 @@ export const docPages = [
     includeFromStart: true,
   },
   {
-    title: "Quickstart",
-    url: "https://flatironinstitute.github.io/figpack/quickstart.html",
+    title: "Creating Figures",
+    url: "https://flatironinstitute.github.io/figpack/creating_figures.html",
     sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/quickstart.md.txt",
+      "https://flatironinstitute.github.io/figpack/_sources/creating_figures.md.txt",
     includeFromStart: true,
   },
   {
-    title: "Tutorial",
-    url: "https://flatironinstitute.github.io/figpack/tutorial.html",
+    title: "Basic Views Tutorial",
+    url: "https://flatironinstitute.github.io/figpack/basic_views_tutorial.html",
     sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/tutorial.md.txt",
+      "https://flatironinstitute.github.io/figpack/_sources/basic_views_tutorial.md.txt",
     includeFromStart: true,
+  },
+  {
+    title: "Spike Sorting Tutorial",
+    url: "https://flatironinstitute.github.io/figpack/spike_sorting_tutorial.html",
+    sourceUrl:
+      "https://flatironinstitute.github.io/figpack/_sources/spike_sorting_tutorial.md.txt",
+    includeFromStart: false,
+  },
+  {
+    title: "Extensions tutorial",
+    url: "https://flatironinstitute.github.io/figpack/extensions_tutorial.html",
+    sourceUrl:
+      "https://flatironinstitute.github.io/figpack/_sources/extensions_tutorial.md.txt",
+    includeFromStart: false,
   },
   {
     title: "Show Function",
@@ -60,19 +74,33 @@ export const docPages = [
     includeFromStart: false,
   },
   {
+    title: "Figpack vs Figurl comparison",
+    url: "https://flatironinstitute.github.io/figpack/figpack_vs_figurl_comparison.html",
+    sourceUrl:
+      "https://flatironinstitute.github.io/figpack/_sources/figpack_vs_figurl_comparison.md.txt",
+    includeFromStart: false,
+  },
+  {
+    title: "API Reference",
+    url: "https://flatironinstitute.github.io/figpack/api/index.html",
+    sourceUrl:
+      "https://flatironinstitute.github.io/figpack/_sources/api/index.md.txt",
+    includeFromStart: false,
+  },
+  {
+    title: "Contributing",
+    url: "https://flatironinstitute.github.io/figpack/contributing.html",
+    sourceUrl:
+      "https://flatironinstitute.github.io/figpack/_sources/contributing.md.txt",
+    includeFromStart: false,
+  },
+  {
     title: "Developer Guide",
     url: "https://flatironinstitute.github.io/figpack/developer_guide/index.html",
     sourceUrl:
       "https://flatironinstitute.github.io/figpack/_sources/developer_guide/index.md.txt",
     includeFromStart: false,
-  },
-  {
-    title: "Spike Sorting Tutorial",
-    url: "https://flatironinstitute.github.io/figpack/spike_sorting_tutorial.html",
-    sourceUrl:
-      "https://flatironinstitute.github.io/figpack/_sources/spike_sorting_tutorial.md.txt",
-    includeFromStart: false,
-  },
+  }
 ];
 
 export const execute = async (
