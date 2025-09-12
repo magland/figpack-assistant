@@ -44,7 +44,7 @@ const fetchDocPages = async (): Promise<DocPage[]> => {
     if (!response.ok) {
       throw new Error(`Failed to fetch doc pages: ${response.statusText}`);
     }
-    const docPages = await response.json();
+    const docPages = (await response.json()).docPages as DocPage[];
     cachedDocPages = docPages;
     return docPages;
   } catch (error) {
