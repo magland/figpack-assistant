@@ -45,6 +45,21 @@ const fetchDocPages = async (): Promise<DocPage[]> => {
       throw new Error(`Failed to fetch doc pages: ${response.statusText}`);
     }
     const docPages = (await response.json()).docPages as DocPage[];
+
+    console.info('Doc pages:', docPages);
+    if (!docPages) {
+      throw new Error("Failed to load document pages");
+    }
+    if (typeof docPages !== "object") {
+      throw new Error("Invalid document pages format");
+    }
+    if (!Array.isArray(docPages)) {
+      throw new Error("Document pages is not an array");
+    }
+    if (docPages.length === 0) {
+      throw new Error("No documents are currently available.");
+    }
+
     cachedDocPages = docPages;
     return docPages;
   } catch (error) {
@@ -94,20 +109,6 @@ const getSourceUrl = async (url: string): Promise<string> => {
 
 export const getDetailedDescription = async () => {
   const docPages = await fetchDocPages();
-  console.info('Doc pages:', docPages);
-  if (!docPages) {
-    throw new Error("Failed to load document pages");
-  }
-  if (typeof docPages !== "object") {
-    throw new Error("Invalid document pages format");
-  }
-  if (!Array.isArray(docPages)) {
-    throw new Error("Document pages is not an array");
-  }
-  if (docPages.length === 0) {
-    return "No documents are currently available.";
-  }
-
 
   const preloadedContent: { [url: string]: string } = {};
   for (const doc of docPages) {
